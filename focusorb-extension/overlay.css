@@ -1,0 +1,202 @@
+/* FocusOrb Overlay CSS v7 — all selectors scoped to #focusorb-overlay */
+#focusorb-overlay *,
+#focusorb-overlay *::before,
+#focusorb-overlay *::after {
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif !important;
+  line-height: normal !important;
+}
+
+#focusorb-overlay {
+  position: fixed !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  width: 320px !important;
+  z-index: 2147483647 !important;
+  pointer-events: auto !important;
+  /* TRUE glassmorphism — transparent enough to see page through */
+  background: rgba(10, 10, 18, 0.78) !important;
+  backdrop-filter: saturate(180%) blur(22px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(22px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    0 0 0 0.5px rgba(255,255,255,0.04) inset,
+    0 4px 6px rgba(0,0,0,0.3),
+    0 16px 48px rgba(0,0,0,0.55),
+    0 0 60px rgba(255,50,50,0.06) !important;
+  color: #e8e8f0 !important;
+  overflow: hidden !important;
+  /* Start off-screen */
+  transform: translateY(calc(100% + 28px)) !important;
+  opacity: 0 !important;
+  transition: transform 0.42s cubic-bezier(0.34, 1.38, 0.64, 1), opacity 0.28s ease !important;
+}
+#focusorb-overlay.visible {
+  transform: translateY(0) !important;
+  opacity: 1 !important;
+}
+
+/* ── TOP BAR ── */
+#fo-top {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 11px 14px 9px !important;
+  border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+}
+#fo-orb {
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 50% !important;
+  flex-shrink: 0 !important;
+  background: radial-gradient(circle at 30% 30%, #ff7070, #c0392b) !important;
+  box-shadow: 0 0 8px rgba(255,80,80,0.7), 0 0 20px rgba(255,80,80,0.25) !important;
+  animation: fo-pulse 1.8s ease-in-out infinite !important;
+}
+@keyframes fo-pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.18); }
+}
+#fo-brand {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #fff !important;
+  letter-spacing: 0.01em !important;
+}
+#fo-task-label {
+  margin-left: auto !important;
+  font-size: 10px !important;
+  color: rgba(255,255,255,0.28) !important;
+  max-width: 110px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+#fo-x {
+  color: rgba(255,255,255,0.22) !important;
+  font-size: 14px !important;
+  cursor: pointer !important;
+  margin-left: 6px !important;
+  transition: color 0.15s !important;
+  user-select: none !important;
+}
+#fo-x:hover { color: rgba(255,255,255,0.75) !important; }
+
+/* ── BODY ── */
+#fo-body { padding: 11px 14px 10px !important; }
+
+#fo-msg {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  color: rgba(255,255,255,0.82) !important;
+  margin-bottom: 10px !important;
+  font-weight: 500 !important;
+}
+
+/* ── TIMER ── */
+#fo-timer-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-bottom: 9px !important;
+}
+#fo-tnum {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #ff6060 !important;
+  width: 22px !important;
+  flex-shrink: 0 !important;
+  font-variant-numeric: tabular-nums !important;
+  display: block !important;
+}
+#fo-tbar-bg {
+  flex: 1 !important;
+  height: 2px !important;
+  background: rgba(255,255,255,0.08) !important;
+  border-radius: 1px !important;
+}
+#fo-tbar {
+  height: 2px !important;
+  background: #ff6060 !important;
+  border-radius: 1px !important;
+  width: 100% !important;
+  transition: width 1s linear, background 0.3s !important;
+}
+
+/* ── CHAT LOG ── */
+#fo-log {
+  font-size: 11px !important;
+  line-height: 1.55 !important;
+  max-height: 70px !important;
+  overflow-y: auto !important;
+  margin-bottom: 8px !important;
+  color: rgba(255,255,255,0.45) !important;
+}
+#fo-log::-webkit-scrollbar { width: 0 !important; }
+#fo-log .fo-you { color: #6eeaa0 !important; display: block !important; }
+#fo-log .fo-ai  { color: rgba(255,255,255,0.65) !important; display: block !important; }
+#fo-log .fo-tag { color: #f59e0b !important; font-size: 10px !important; display: block !important; }
+
+/* ── INPUT ROW ── */
+#fo-row {
+  display: flex !important;
+  gap: 6px !important;
+  margin-bottom: 7px !important;
+}
+#fo-in {
+  flex: 1 !important;
+  background: rgba(255,255,255,0.07) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  border-radius: 10px !important;
+  padding: 7px 11px !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  font-family: inherit !important;
+  outline: none !important;
+  transition: border-color 0.2s !important;
+  -webkit-appearance: none !important;
+}
+#fo-in::placeholder { color: rgba(255,255,255,0.2) !important; }
+#fo-in:focus { border-color: rgba(255,255,255,0.22) !important; background: rgba(255,255,255,0.1) !important; }
+#fo-go {
+  background: rgba(99,102,241,0.22) !important;
+  border: 1px solid rgba(99,102,241,0.38) !important;
+  border-radius: 10px !important;
+  color: #a5b4fc !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  padding: 7px 12px !important;
+  cursor: pointer !important;
+  font-family: inherit !important;
+  transition: background 0.15s !important;
+  white-space: nowrap !important;
+}
+#fo-go:hover { background: rgba(99,102,241,0.38) !important; color: #fff !important; }
+
+/* ── QUICK BUTTONS ── */
+#fo-btns {
+  display: flex !important;
+  gap: 5px !important;
+  padding-bottom: 1px !important;
+}
+.fo-q {
+  flex: 1 !important;
+  border-radius: 9px !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  padding: 6px 4px !important;
+  cursor: pointer !important;
+  font-family: inherit !important;
+  text-align: center !important;
+  border: 1px solid transparent !important;
+  transition: filter 0.15s !important;
+  background: none !important;
+  white-space: nowrap !important;
+}
+.fo-q:hover { filter: brightness(1.3) !important; }
+.fo-q.g { background: rgba(74,222,128,0.1) !important; border-color: rgba(74,222,128,0.2) !important; color: #4ade80 !important; }
+.fo-q.b { background: rgba(96,165,250,0.1) !important; border-color: rgba(96,165,250,0.2) !important; color: #60a5fa !important; }
+.fo-q.r { background: rgba(248,113,113,0.1) !important; border-color: rgba(248,113,113,0.2) !important; color: #f87171 !important; }

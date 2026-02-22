@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>FocusOrb</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:#080810; color:#e0e0f0; font-family:-apple-system,"Helvetica Neue",sans-serif; min-height:100vh; display:flex; align-items:center; justify-content:center; }
+    body::before { content:""; position:fixed; top:-30%; left:50%; transform:translateX(-50%); width:600px; height:400px; background:radial-gradient(ellipse,rgba(255,60,60,0.12) 0%,transparent 70%); pointer-events:none; }
+    .container { width:100%; max-width:500px; padding:40px 20px; text-align:center; }
+    .orb { width:72px; height:72px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#ff6060,#cc1010); margin:0 auto 28px; box-shadow:0 0 40px rgba(255,60,60,0.5); animation:pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+    .label { font-size:11px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:#ff6060; margin-bottom:12px; }
+    h1 { font-size:28px; font-weight:600; color:#fff; margin-bottom:8px; }
+    .site { font-size:13px; color:#555; margin-bottom:6px; word-break:break-all; }
+    .reason { font-size:14px; color:#777; margin-bottom:28px; line-height:1.5; }
+    .timer-row { display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:24px; }
+    .timer-num { font-size:22px; font-weight:700; color:#ff6060; width:36px; }
+    .timer-bar-bg { flex:1; height:4px; background:#1e1e30; border-radius:2px; max-width:200px; }
+    .timer-bar { height:4px; background:#ff6060; border-radius:2px; width:100%; transition:width 1s linear, background 0.3s; }
+    .chat { background:#0e0e1a; border:1px solid #1e1e30; border-radius:12px; padding:16px; margin-bottom:14px; min-height:70px; text-align:left; }
+    .msg { font-size:14px; color:#b0b0cc; line-height:1.6; margin-bottom:6px; }
+    .msg.user { color:#4ade80; }
+    .tool-tag { display:inline-block; font-size:11px; color:#ff9800; background:rgba(255,152,0,0.1); border-radius:4px; padding:2px 8px; margin-top:4px; }
+    .input-row { display:flex; gap:8px; margin-bottom:12px; }
+    input { flex:1; background:#0e0e1a; border:1px solid #1e1e30; border-radius:8px; padding:11px 14px; color:#e0e0f0; font-size:14px; font-family:inherit; outline:none; }
+    input:focus { border-color:#3a3a5a; }
+    .send { background:#1e1e3a; border:1px solid #2a2a4a; border-radius:8px; color:#8888cc; font-size:13px; font-weight:600; padding:11px 18px; cursor:pointer; font-family:inherit; }
+    .send:hover { background:#2a2a4a; color:#fff; }
+    .quick { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+    .qbtn { border:1px solid transparent; border-radius:8px; font-size:12px; font-weight:500; padding:8px 14px; cursor:pointer; font-family:inherit; }
+    .qbtn.g { background:#0d2010; border-color:#1a4020; color:#4ade80; }
+    .qbtn.b { background:#0d1520; border-color:#1a2a40; color:#60a5fa; }
+    .qbtn.r { background:#200d0d; border-color:#401a1a; color:#f87171; }
+    .task-chip { display:inline-flex; gap:6px; background:#0e0e1a; border:1px solid #1e1e30; border-radius:100px; padding:5px 14px; font-size:12px; color:#666; margin-bottom:20px; }
+    .task-chip span { color:#aaa; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="orb"></div>
+  <div class="label">FocusOrb</div>
+  <h1>Hold on.</h1>
+  <div class="task-chip">Working on: <span id="task-name">...</span></div>
+  <div class="site" id="site-url"></div>
+  <div class="reason" id="reason-text"></div>
+  <div class="timer-row">
+    <div class="timer-num" id="timer-num">15</div>
+    <div class="timer-bar-bg"><div class="timer-bar" id="timer-bar"></div></div>
+  </div>
+  <div class="chat" id="chat">
+    <div class="msg">Justify this in the next 15 seconds — or I'm closing this tab.</div>
+  </div>
+  <div class="input-row">
+    <input type="text" id="excuse" placeholder="Type your reason..." autofocus />
+    <button class="send" id="send-btn">Send</button>
+  </div>
+  <div class="quick">
+    <button class="qbtn g" id="btn-need">✓ I need this</button>
+    <button class="qbtn b" id="btn-break">☕ 5 min break</button>
+    <button class="qbtn r" id="btn-close">✕ Close tab</button>
+  </div>
+</div>
+<script src="blocked.js"></script>
+</body>
+</html>
